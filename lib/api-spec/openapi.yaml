@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Business Financial Analytics API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: analytics
+    description: Analytics and CSV processing operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,73 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /analytics/upload:
+    post:
+      operationId: uploadCsv
+      tags: [analytics]
+      summary: Upload and parse CSV file
+      description: Accepts a CSV file and returns parsed data with auto-detected columns
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                datasetName:
+                  type: string
+              required:
+                - file
+      responses:
+        "200":
+          description: Parsed CSV data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CsvUploadResult"
+
+  /analytics/insights:
+    post:
+      operationId: generateInsights
+      tags: [analytics]
+      summary: Generate AI insights from dataset summary
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InsightsRequest"
+      responses:
+        "200":
+          description: Generated insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightsResult"
+
+  /analytics/pdf:
+    post:
+      operationId: generatePdfReport
+      tags: [analytics]
+      summary: Generate PDF report data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PdfReportRequest"
+      responses:
+        "200":
+          description: PDF report as base64
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PdfReportResult"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +102,202 @@ components:
       required:
         - status
 
+    CsvColumn:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [date, numeric, category, text]
+        sample:
+          type: array
+          items: {}
+      required:
+        - name
+        - type
+        - sample
+
+    ColumnMetric:
+      type: object
+      properties:
+        total:
+          type: number
+        average:
+          type: number
+        max:
+          type: number
+        min:
+          type: number
+        growthRate:
+          type: number
+          nullable: true
+      required:
+        - total
+        - average
+        - max
+        - min
+
+    DataMetrics:
+      type: object
+      properties:
+        total:
+          type: number
+          nullable: true
+        average:
+          type: number
+          nullable: true
+        max:
+          type: number
+          nullable: true
+        min:
+          type: number
+          nullable: true
+        growthRate:
+          type: number
+          nullable: true
+        cagr:
+          type: number
+          nullable: true
+        primaryColumn:
+          type: string
+          nullable: true
+        columnMetrics:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/ColumnMetric"
+      required:
+        - columnMetrics
+
+    CsvUploadResult:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        datasetName:
+          type: string
+        rows:
+          type: integer
+        columns:
+          type: array
+          items:
+            $ref: "#/components/schemas/CsvColumn"
+        data:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        metrics:
+          $ref: "#/components/schemas/DataMetrics"
+        hasDateColumn:
+          type: boolean
+        hasCategoryColumn:
+          type: boolean
+        dateColumn:
+          type: string
+          nullable: true
+        numericColumns:
+          type: array
+          items:
+            type: string
+        categoryColumns:
+          type: array
+          items:
+            type: string
+      required:
+        - sessionId
+        - datasetName
+        - rows
+        - columns
+        - data
+        - metrics
+        - hasDateColumn
+        - hasCategoryColumn
+        - numericColumns
+        - categoryColumns
+
+    InsightsRequest:
+      type: object
+      properties:
+        datasetName:
+          type: string
+        metrics:
+          $ref: "#/components/schemas/DataMetrics"
+        columns:
+          type: array
+          items:
+            $ref: "#/components/schemas/CsvColumn"
+        rows:
+          type: integer
+        sampleData:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+      required:
+        - datasetName
+        - metrics
+        - columns
+        - rows
+        - sampleData
+
+    InsightsResult:
+      type: object
+      properties:
+        keyInsights:
+          type: array
+          items:
+            type: string
+        trends:
+          type: array
+          items:
+            type: string
+        pros:
+          type: array
+          items:
+            type: string
+        cons:
+          type: array
+          items:
+            type: string
+        summary:
+          type: string
+      required:
+        - keyInsights
+        - trends
+        - pros
+        - cons
+        - summary
+
+    PdfReportRequest:
+      type: object
+      properties:
+        datasetName:
+          type: string
+        metrics:
+          $ref: "#/components/schemas/DataMetrics"
+        insights:
+          $ref: "#/components/schemas/InsightsResult"
+        columns:
+          type: array
+          items:
+            $ref: "#/components/schemas/CsvColumn"
+        rows:
+          type: integer
+      required:
+        - datasetName
+        - metrics
+        - insights
+        - columns
+        - rows
+
+    PdfReportResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message

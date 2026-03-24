@@ -91,6 +91,27 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
 
+### `artifacts/analytics-dashboard` (`@workspace/analytics-dashboard`)
+
+React + Vite frontend for the Business Financial Analytics dashboard ("Financial Insight Pro").
+
+- Stack: React 18, Vite, Tailwind CSS, Recharts, Framer Motion, TanStack Table, wouter, jsPDF + html2canvas
+- Entry: `src/main.tsx` → `src/App.tsx` → routes to `src/pages/home.tsx`
+- Key components: `src/components/dashboard/`
+  - `file-upload.tsx` — CSV drag-and-drop upload with react-dropzone
+  - `main-chart.tsx` — Recharts ComposedChart with LTTB downsampling, brush zoom, SMAs, volume bars
+  - `metrics-bar.tsx` — auto-computed metric cards from dataset
+  - `insights-panel.tsx` — AI insights display (GPT-powered)
+  - `data-table.tsx` — TanStack Table with sorting, filtering, pagination
+  - `column-selector.tsx` — dropdown for choosing primary numeric column
+- All API calls go to `${BASE_URL}api/analytics/...`
+- PDF export: client-side with jsPDF + html2canvas
+- Depends on: `@workspace/api-client-react`
+
+### `lib/integrations-openai-ai-server` (`@workspace/integrations-openai-ai-server`)
+
+Replit-managed OpenAI AI integration server library. Exports `openai` client configured via `AI_INTEGRATIONS_OPENAI_BASE_URL` and `AI_INTEGRATIONS_OPENAI_API_KEY` environment variables. Used by `api-server` analytics route for GPT-powered insights generation.
+
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
