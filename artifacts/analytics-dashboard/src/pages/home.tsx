@@ -7,13 +7,10 @@ import {
   RefreshCw,
   FileText,
   TrendingUp,
-  Database,
 } from "lucide-react";
 import { FileUpload } from "@/components/dashboard/file-upload";
-import { MetricsBar } from "@/components/dashboard/metrics-bar";
 import { MainChart } from "@/components/dashboard/main-chart";
 import { InsightsPanel } from "@/components/dashboard/insights-panel";
-import { DataTable } from "@/components/dashboard/data-table";
 import { ColumnSelector } from "@/components/dashboard/column-selector";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +47,7 @@ interface Insights {
   summary: string;
 }
 
-type Tab = "chart" | "table" | "insights";
+type Tab = "chart" | "insights";
 
 export default function Home() {
   const [uploadResult, setUploadResult] = useState<UploadResult | null>(null);
@@ -157,7 +154,6 @@ export default function Home() {
 
   const tabs: { id: Tab; label: string; icon: React.FC<{ className?: string }> }[] = [
     { id: "chart", label: "Chart", icon: TrendingUp },
-    { id: "table", label: "Data Table", icon: Database },
     { id: "insights", label: "AI Insights", icon: BarChart2 },
   ];
 
@@ -166,16 +162,10 @@ export default function Home() {
       {/* ── Header ── */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center shadow-md">
-              <BarChart2 className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <span className="text-base font-bold text-gray-900 font-display leading-none">Financial Insight Pro</span>
-              {uploadResult && (
-                <span className="ml-2 text-xs text-gray-400 font-sans font-normal">· {uploadResult.datasetName}</span>
-              )}
-            </div>
+          <div className="flex items-center gap-2">
+            {uploadResult && (
+              <span className="text-sm text-gray-500 font-medium">{uploadResult.datasetName}</span>
+            )}
           </div>
           {uploadResult && (
             <div className="flex items-center gap-2">
@@ -256,15 +246,6 @@ export default function Home() {
               animate={{ opacity: 1 }}
               className="space-y-5"
             >
-              {/* Metrics bar */}
-              <MetricsBar
-                metrics={uploadResult.metrics}
-                rows={uploadResult.rows}
-                numericColumns={uploadResult.numericColumns}
-                categoryColumns={uploadResult.categoryColumns}
-                hasDateColumn={uploadResult.hasDateColumn}
-              />
-
               {/* Tab bar + column selector */}
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-1 bg-white border border-gray-200 rounded-xl p-1 shadow-sm">
@@ -322,21 +303,6 @@ export default function Home() {
                         <p className="text-xs text-gray-400 mt-1">Upload a CSV with at least one numeric column to view charts</p>
                       </div>
                     )}
-                  </motion.div>
-                )}
-
-                {activeTab === "table" && (
-                  <motion.div
-                    key="table"
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 10 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <DataTable
-                      data={uploadResult.data}
-                      columns={uploadResult.columns}
-                    />
                   </motion.div>
                 )}
 
