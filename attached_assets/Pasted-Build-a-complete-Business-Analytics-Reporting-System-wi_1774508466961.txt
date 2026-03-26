@@ -1,0 +1,161 @@
+Build a complete Business Analytics Reporting System with the following features:
+
+========================
+🎨 1. FIX UI ISSUE (VERY IMPORTANT)
+========================
+Problem:
+- UI looks faded / greyed out
+- Low contrast text
+- Overlay or blur effect stuck
+
+Fix:
+- Remove any global opacity, backdrop-filter, or blur
+- Ensure body and main container:
+    opacity: 1;
+    filter: none;
+    backdrop-filter: none;
+
+- Fix Tailwind / CSS:
+    remove classes like: opacity-50, bg-opacity-xx, backdrop-blur
+- Ensure text contrast:
+    text-gray-900 or #111
+    background: white (#ffffff)
+
+- Fix modal bug:
+    Ensure no invisible overlay div is covering screen
+    z-index layering should be correct
+
+- Improve UI:
+    clean dashboard style
+    card shadow: shadow-lg
+    border radius: rounded-2xl
+    spacing: p-4 / p-6
+
+========================
+📊 2. CHART EXPORT (HIGH QUALITY)
+========================
+- Capture chart as image:
+    If Chart.js → use chart.toBase64Image()
+- Ensure:
+    resolution high (scale 2 or 3)
+    no blur in PDF
+
+- Include:
+    Profit line
+    50 DMA
+    200 DMA
+
+========================
+🤖 3. AUTO AI INSIGHTS GENERATOR (SMART LOGIC)
+========================
+Generate insights dynamically from dataset:
+
+Logic:
+- Trend Detection:
+    if last_avg > first_avg → "Upward Trend"
+    else → "Downward Trend"
+
+- Volatility:
+    use std deviation
+    high std → "High volatility"
+
+- Spikes:
+    detect values > mean + 2*std
+    mark as anomalies
+
+- Moving Average Signals:
+    if 50DMA crosses above 200DMA → "Bullish signal"
+    if below → "Bearish signal"
+
+- Loss Detection:
+    count negative profit entries
+
+Output:
+- Summary paragraph
+- Bullet insights
+
+Also generate:
+📌 Strategies:
+- Focus on profitable periods
+- Reduce loss segments
+- Optimize shipping cost
+
+📌 Techniques:
+- Moving averages
+- Trend analysis
+- Outlier detection
+
+📌 Recommendations:
+- Inventory optimization
+- Dynamic pricing
+- Cost control
+
+========================
+📄 4. STYLED PDF GENERATION (REPORTLAB)
+========================
+Create a modern PDF report with:
+
+Sections:
+1. Cover Page
+2. Executive Summary
+3. Graph Section (with image)
+4. AI Insights
+5. Strategies & Recommendations
+6. Statistical Summary
+7. Conclusion
+
+Design:
+- Use ReportLab Platypus
+- Add:
+    Title (large, bold)
+    Section headings
+    Proper spacing
+    Divider lines
+
+- Insert chart image:
+    width: 500+
+    centered
+    high quality
+
+- Add styling:
+    headings color: dark blue
+    body text: readable size
+    spacing between sections
+
+- Add footer:
+    page number
+
+========================
+📊 5. STATISTICS SECTION
+========================
+Compute:
+- Mean
+- Median
+- Max
+- Min
+- Std deviation
+
+Display clearly in PDF
+
+========================
+🧩 6. FULL INTEGRATION
+========================
+- Add button: "Export as PDF"
+- On click:
+    1. Capture chart
+    2. Generate insights
+    3. Generate PDF
+    4. Auto download
+
+- Ensure:
+    no UI blocking
+    smooth experience
+
+========================
+🎯 FINAL REQUIREMENTS
+========================
+- Everything must be functional
+- No broken UI
+- PDF must look professional (not plain text)
+- Graph must be clear (not faded)
+- Insights must be dynamic (not hardcoded)

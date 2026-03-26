@@ -9,16 +9,19 @@ import {
   CartesianGrid,
   Tooltip,
   Brush,
+  Legend,
+  ReferenceLine,
 } from "recharts";
 import { formatNumber } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { Bell, ChevronDown, RotateCcw } from "lucide-react";
+import { RotateCcw, TrendingUp } from "lucide-react";
 
 interface MainChartProps {
   data: Record<string, unknown>[];
   dateColumn: string | null;
   primaryColumn: string;
   numericColumns?: string[];
+  showForecast?: boolean;
 }
 
 type FilterKey = "1M" | "3M" | "6M" | "10M" | "MAX";
@@ -31,6 +34,7 @@ const TIME_FILTERS: { label: FilterKey; days: number }[] = [
   { label: "MAX", days: Infinity },
 ];
 
+/* ── LTTB downsampling ── */
 function lttb(yValues: number[], threshold: number): number[] {
   const n = yValues.length;
   if (threshold >= n || threshold <= 2) return yValues.map((_, i) => i);
@@ -59,6 +63,18 @@ function lttb(yValues: number[], threshold: number): number[] {
   return sampled;
 }
 
+/* ── Linear regression ── */
+function linearRegression(yValues: number[]): { slope: number; intercept: number } {
+  const n = yValues.length;
+  let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+  for (let i = 0; i < n; i++) {
+    sumX += i; sumY += yValues[i]; sumXY += i * yValues[i]; sumX2 += i * i;
+  }
+  const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+  const intercept = (sumY - slope * sumX) / n;
+  return { slope, intercept };
+}
+
 function parseDate(val: unknown): Date | null {
   if (!val) return null;
   const str = String(val).trim();
@@ -78,28 +94,30 @@ function sma(arr: number[], period: number, i: number): number | null {
   return s / period;
 }
 
-const BLUE = "#4f6ef7";
+const BLUE = "#3b82f6";
 const ORANGE = "#f59e0b";
 const GRAY = "#9ca3af";
 const VOL_CLR = "#c7d2fe";
+const FORECAST = "#f97316";
 const MAX_POINTS = 350;
 
-export function MainChart({ data, dateColumn, primaryColumn, numericColumns = [] }: MainChartProps) {
+export function MainChart({ data, dateColumn, primaryColumn, numericColumns = [], showForecast = false }: MainChartProps) {
   const [activeFilter, setActiveFilter] = useState<FilterKey>("MAX");
-  const [showMore, setShowMore] = useState(false);
   const [brushStart, setBrushStart] = useState<number | undefined>(undefined);
   const [brushEnd, setBrushEnd] = useState<number | undefined>(undefined);
+  const [forecastEnabled, setForecastEnabled] = useState(true);
 
   const volumeColumn = useMemo(() => numericColumns.find((c) => /vol/i.test(c)) ?? null, [numericColumns]);
-  const peColumn = useMemo(() => numericColumns.find((c) => /pe|ratio/i.test(c)) ?? null, [numericColumns]);
 
-  const fullChartData = useMemo(() => {
-    if (!data.length) return [];
+  const { chartData, forecastData, regression } = useMemo(() => {
+    if (!data.length) return { chartData: [], forecastData: [], regression: null };
+
     let rows = [...data].sort((a, b) => {
       const da = parseDate(a[dateColumn ?? ""]);
       const db = parseDate(b[dateColumn ?? ""]);
       return da && db ? da.getTime() - db.getTime() : 0;
     });
+
     if (dateColumn && activeFilter !== "MAX") {
       const days = TIME_FILTERS.find((f) => f.label === activeFilter)!.days;
       const latest = parseDate(rows.at(-1)?.[dateColumn]);
@@ -108,10 +126,14 @@ export function MainChart({ data, dateColumn, primaryColumn, numericColumns = []
         rows = rows.filter((r) => { const d = parseDate(r[dateColumn]); return d && d >= cutoff; });
       }
     }
+
     const rawVals = rows.map((r) => {
       const v = parseFloat(String(r[primaryColumn] ?? "").replace(/[$,%]/g, ""));
       return isNaN(v) ? 0 : v;
     });
+
+    const reg = linearRegression(rawVals);
+
     const full = rows.map((r, i) => {
       const date = dateColumn ? parseDate(r[dateColumn]) : null;
       const raw = rawVals[i];
@@ -121,30 +143,69 @@ export function MainChart({ data, dateColumn, primaryColumn, numericColumns = []
       const vol = volumeColumn
         ? ((v) => (isNaN(v) ? null : v))(parseFloat(String(r[volumeColumn] ?? "").replace(/[$,%]/g, "")))
         : null;
+      const trend = reg.intercept + reg.slope * i;
       return {
-        _rawVal: raw,
         displayDate: fmtXLabel(date, i),
         Price: s5,
         "50 DMA": s50,
         "200 DMA": s200,
         Volume: vol,
+        Trend: Math.max(0, trend),
+        _isForecast: false,
       };
     });
-    if (full.length <= MAX_POINTS) return full;
-    const indices = lttb(rawVals, MAX_POINTS);
-    return indices.map((i) => full[i]);
-  }, [data, dateColumn, primaryColumn, activeFilter, volumeColumn]);
+
+    const downsampled = full.length <= MAX_POINTS ? full : lttb(rawVals, MAX_POINTS).map((i) => full[i]);
+
+    // Generate forecast points
+    const forecastPoints = showForecast ? (() => {
+      const n = rawVals.length;
+      const forecastN = Math.max(10, Math.round(n * 0.15));
+      const lastDate = dateColumn ? parseDate(rows.at(-1)?.[dateColumn]) : null;
+      return Array.from({ length: forecastN }, (_, fi) => {
+        const xi = n + fi;
+        const forecastVal = Math.max(0, reg.intercept + reg.slope * xi);
+        let dateLabel = `+${fi + 1}`;
+        if (lastDate) {
+          const fd = new Date(lastDate.getTime() + (fi + 1) * 30 * 86_400_000);
+          dateLabel = fmtXLabel(fd, xi);
+        }
+        return {
+          displayDate: dateLabel,
+          Price: null,
+          "50 DMA": null,
+          "200 DMA": null,
+          Volume: null,
+          Trend: null,
+          Forecast: forecastVal,
+          _isForecast: true,
+        };
+      });
+    })() : [];
+
+    return { chartData: downsampled, forecastData: forecastPoints, regression: reg };
+  }, [data, dateColumn, primaryColumn, activeFilter, volumeColumn, showForecast]);
+
+  const combinedData = useMemo(() => [
+    ...chartData,
+    ...(forecastEnabled && showForecast ? forecastData : []),
+  ], [chartData, forecastData, forecastEnabled, showForecast]);
 
   const yDomain = useMemo<[number, number] | ["auto", "auto"]>(() => {
-    const vals = fullChartData.map((d) => d.Price as number | null).filter((v): v is number => v != null);
-    if (!vals.length) return ["auto", "auto"];
-    const lo = Math.min(...vals), hi = Math.max(...vals);
-    const pad = (hi - lo) * 0.06;
+    const vals = combinedData
+      .map((d) => d.Price as number | null)
+      .filter((v): v is number => v != null);
+    const forecastVals = forecastEnabled ? forecastData.map((d) => d.Forecast as number | null).filter((v): v is number => v != null) : [];
+    const all = [...vals, ...forecastVals];
+    if (!all.length) return ["auto", "auto"];
+    const lo = Math.min(...all), hi = Math.max(...all);
+    const pad = (hi - lo) * 0.08;
     return [Math.max(0, lo - pad), hi + pad];
-  }, [fullChartData]);
+  }, [combinedData, forecastEnabled, forecastData]);
 
-  const hasEnough50 = useMemo(() => fullChartData.some((d) => d["50 DMA"] != null), [fullChartData]);
-  const hasEnough200 = useMemo(() => fullChartData.some((d) => d["200 DMA"] != null), [fullChartData]);
+  const hasEnough50 = useMemo(() => chartData.some((d) => d["50 DMA"] != null), [chartData]);
+  const hasEnough200 = useMemo(() => chartData.some((d) => d["200 DMA"] != null), [chartData]);
+  const firstForecastDate = forecastData[0]?.displayDate;
   const resetZoom = useCallback(() => { setBrushStart(undefined); setBrushEnd(undefined); }, []);
 
   const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) => {
@@ -169,9 +230,10 @@ export function MainChart({ data, dateColumn, primaryColumn, numericColumns = []
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-visible"
+      className="bg-white border border-gray-200 rounded-2xl shadow-lg overflow-visible"
     >
-      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 flex-wrap gap-2">
+      {/* Controls */}
+      <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 flex-wrap gap-2">
         <div className="flex items-center gap-0.5">
           {TIME_FILTERS.map(({ label }) => {
             const active = activeFilter === label;
@@ -186,40 +248,45 @@ export function MainChart({ data, dateColumn, primaryColumn, numericColumns = []
             );
           })}
         </div>
-        <div className="flex items-center gap-1.5">
-          <div className="relative">
+        <div className="flex items-center gap-2">
+          {showForecast && (
             <button
-              onClick={() => setShowMore((v) => !v)}
-              className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md border border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50 hover:border-gray-200"
+              onClick={() => setForecastEnabled((v) => !v)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${forecastEnabled ? "bg-orange-50 border-orange-200 text-orange-700" : "bg-gray-50 border-gray-200 text-gray-400"}`}
             >
-              Overlay <ChevronDown className={`w-3 h-3 transition-transform ${showMore ? "rotate-180" : ""}`} />
-            </button>
-            {showMore && (
-              <div className="absolute right-0 top-full mt-1 w-36 bg-white border border-gray-200 rounded-lg shadow-lg z-20 py-1">
-                {["50 DMA", "200 DMA", peColumn ?? "PE Ratio"].filter(Boolean).map((opt) => (
-                  <button key={opt} className="w-full text-left px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50" onClick={() => setShowMore(false)}>
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          {(brushStart != null || brushEnd != null) && (
-            <button onClick={resetZoom} className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-all">
-              <RotateCcw className="w-3 h-3" /> Reset
+              <TrendingUp className="w-3 h-3" />
+              Forecast {forecastEnabled ? "On" : "Off"}
             </button>
           )}
-          <button className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-600 bg-amber-50 border border-amber-200 rounded-md hover:bg-amber-100 transition-all">
-            <Bell className="w-3 h-3" /> Alerts
-          </button>
+          {(brushStart != null || brushEnd != null) && (
+            <button onClick={resetZoom} className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-all">
+              <RotateCcw className="w-3 h-3" /> Reset Zoom
+            </button>
+          )}
+          {regression && (
+            <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${regression.slope >= 0 ? "bg-green-50 text-green-700" : "bg-red-50 text-red-600"}`}>
+              {regression.slope >= 0 ? "↑" : "↓"} {regression.slope >= 0 ? "Upward" : "Downward"} Trend
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="px-2 pt-4 pb-0" style={{ height: 420 }}>
+      {/* Chart */}
+      <div className="px-2 pt-4 pb-0" style={{ height: 440 }}>
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={fullChartData} margin={{ top: 8, right: 60, left: 8, bottom: 10 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={false} />
-            <XAxis dataKey="displayDate" tick={{ fill: "#9ca3af", fontSize: 10 }} axisLine={false} tickLine={false} angle={-30} textAnchor="end" interval="preserveStartEnd" height={44} dy={4} />
+          <ComposedChart data={combinedData} margin={{ top: 8, right: 64, left: 8, bottom: 10 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+            <XAxis
+              dataKey="displayDate"
+              tick={{ fill: "#9ca3af", fontSize: 10 }}
+              axisLine={false}
+              tickLine={false}
+              angle={-30}
+              textAnchor="end"
+              interval="preserveStartEnd"
+              height={44}
+              dy={4}
+            />
             {volumeColumn && (
               <YAxis yAxisId="vol" orientation="left" tick={{ fill: "#9ca3af", fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => formatNumber(v)} width={48} />
             )}
@@ -231,19 +298,33 @@ export function MainChart({ data, dateColumn, primaryColumn, numericColumns = []
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => formatNumber(v)}
-              width={56}
+              width={58}
             />
             <Tooltip content={<CustomTooltip />} />
-            {volumeColumn && (
-              <Bar yAxisId="vol" dataKey="Volume" fill={VOL_CLR} opacity={0.5} radius={[2, 2, 0, 0]} maxBarSize={12} />
+            <Legend
+              wrapperStyle={{ fontSize: "11px", paddingTop: "4px" }}
+              formatter={(value) => <span style={{ color: "#6b7280" }}>{value}</span>}
+            />
+
+            {/* Forecast boundary line */}
+            {forecastEnabled && firstForecastDate && (
+              <ReferenceLine yAxisId="price" x={firstForecastDate} stroke="#fdba74" strokeDasharray="4 4" label={{ value: "Forecast →", position: "insideTopLeft", fontSize: 9, fill: "#f97316" }} />
             )}
-            <Line yAxisId="price" type="monotone" dataKey="Price" stroke={BLUE} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 0 }} name={primaryColumn} />
+
+            {volumeColumn && (
+              <Bar yAxisId="vol" dataKey="Volume" fill={VOL_CLR} opacity={0.45} radius={[2, 2, 0, 0]} maxBarSize={10} name="Volume" />
+            )}
+            <Line yAxisId="price" type="monotone" dataKey="Price" stroke={BLUE} strokeWidth={2.5} dot={false} activeDot={{ r: 4, strokeWidth: 0 }} name={primaryColumn} connectNulls={false} />
             {hasEnough50 && (
-              <Line yAxisId="price" type="monotone" dataKey="50 DMA" stroke={ORANGE} strokeWidth={1.5} strokeDasharray="4 4" dot={false} activeDot={false} />
+              <Line yAxisId="price" type="monotone" dataKey="50 DMA" stroke={ORANGE} strokeWidth={1.5} strokeDasharray="5 5" dot={false} activeDot={false} name="50 DMA" connectNulls />
             )}
             {hasEnough200 && (
-              <Line yAxisId="price" type="monotone" dataKey="200 DMA" stroke={GRAY} strokeWidth={1.5} dot={false} activeDot={false} />
+              <Line yAxisId="price" type="monotone" dataKey="200 DMA" stroke={GRAY} strokeWidth={1.5} dot={false} activeDot={false} name="200 DMA" connectNulls />
             )}
+            {forecastEnabled && showForecast && (
+              <Line yAxisId="price" type="monotone" dataKey="Forecast" stroke={FORECAST} strokeWidth={2} strokeDasharray="6 3" dot={{ r: 2, fill: FORECAST }} activeDot={{ r: 4 }} name="Forecast" connectNulls />
+            )}
+
             <Brush
               dataKey="displayDate"
               height={22}
@@ -258,11 +339,13 @@ export function MainChart({ data, dateColumn, primaryColumn, numericColumns = []
         </ResponsiveContainer>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-5 py-3 text-xs text-gray-500 border-t border-gray-100">
-        <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 rounded" style={{ background: BLUE }} />{primaryColumn}</div>
-        {hasEnough50 && <div className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed" style={{ borderColor: ORANGE }} />50 DMA</div>}
-        {hasEnough200 && <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 rounded" style={{ background: GRAY }} />200 DMA</div>}
-        {volumeColumn && <div className="flex items-center gap-1.5"><span className="w-4 h-3 rounded" style={{ background: VOL_CLR }} />Volume</div>}
+      {/* Bottom legend strip */}
+      <div className="px-5 py-3 border-t border-gray-100 text-xs text-gray-500 flex flex-wrap gap-x-5 gap-y-1">
+        <span><span style={{ color: BLUE }}>●</span> {primaryColumn} (5-period smoothed)</span>
+        {hasEnough50 && <span><span style={{ color: ORANGE }}>- -</span> 50 DMA</span>}
+        {hasEnough200 && <span><span style={{ color: GRAY }}>—</span> 200 DMA</span>}
+        {forecastEnabled && showForecast && <span><span style={{ color: FORECAST }}>- -</span> Linear Regression Forecast</span>}
+        {volumeColumn && <span><span style={{ color: VOL_CLR }}>█</span> Volume</span>}
       </div>
     </motion.div>
   );
