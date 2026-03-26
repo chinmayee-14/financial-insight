@@ -1,7 +1,16 @@
 import { motion } from "framer-motion";
 import { TrendingUp, TrendingDown, Minus, BarChart3, Hash, Calendar, Tag } from "lucide-react";
 import { formatNumber, formatPercent } from "@/lib/utils";
-import type { DataMetrics } from "@workspace/api-client-react";
+type DataMetrics = {
+  total?: number | null;
+  average?: number | null;
+  max?: number | null;
+  min?: number | null;
+  growthRate?: number | null;
+  cagr?: number | null;
+  primaryColumn?: string | null;
+  columnMetrics: Record<string, { total: number; average: number; max: number; min: number; growthRate?: number | null }>;
+};
 
 interface MetricsBarProps {
   metrics: DataMetrics;

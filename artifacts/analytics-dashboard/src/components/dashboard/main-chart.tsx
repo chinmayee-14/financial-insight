@@ -118,12 +118,23 @@ export function MainChart({ data, dateColumn, primaryColumn, numericColumns = []
       return da && db ? da.getTime() - db.getTime() : 0;
     });
 
-    if (dateColumn && activeFilter !== "MAX") {
+    if (activeFilter !== "MAX") {
       const days = TIME_FILTERS.find((f) => f.label === activeFilter)!.days;
-      const latest = parseDate(rows.at(-1)?.[dateColumn]);
-      if (latest) {
-        const cutoff = new Date(latest.getTime() - days * 86_400_000);
-        rows = rows.filter((r) => { const d = parseDate(r[dateColumn]); return d && d >= cutoff; });
+      if (dateColumn) {
+        // Date-based filter: use cutoff from latest date in dataset
+        const latest = parseDate(rows.at(-1)?.[dateColumn]);
+        if (latest) {
+          const cutoff = new Date(latest.getTime() - days * 86_400_000);
+          const filtered = rows.filter((r) => { const d = parseDate(r[dateColumn]); return d && d >= cutoff; });
+          // Only apply if we get at least 2 rows, else fall back to index-based
+          rows = filtered.length >= 2 ? filtered : rows.slice(-days);
+        } else {
+          // Date column exists but values aren't parseable — use index-based slice
+          rows = rows.slice(-days);
+        }
+      } else {
+        // No date column — index-based: last N rows
+        rows = rows.slice(-days);
       }
     }
 
