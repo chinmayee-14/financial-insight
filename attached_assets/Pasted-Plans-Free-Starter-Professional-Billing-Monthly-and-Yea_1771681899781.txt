@@ -1,0 +1,118 @@
+Plans: Free, Starter, Professional
+Billing: Monthly and Yearly (20% discount for yearly)
+
+-------------------------------------------------
+WORKFLOW REQUIREMENTS
+-------------------------------------------------
+
+1. Billing Toggle Logic:
+- Store billing_type = monthly or yearly
+- If yearly, apply 20% discount
+- Save billing_type in user subscription record
+
+-------------------------------------------------
+
+2. Free Plan Workflow:
+- On signup with Free plan:
+    plan_type = "free"
+    plan_status = "active"
+    subscription_start = current date
+    subscription_end = null
+- Apply feature limits:
+    max 1000 contacts
+    1 user only
+    no advanced automation
+
+-------------------------------------------------
+
+3. Starter Plan Workflow:
+
+Trial Mode (7 days):
+- After signup:
+    plan_type = "starter"
+    plan_status = "trial"
+    trial_end_date = today + 7 days
+
+Trial Expiry Logic:
+- On login or daily cron check:
+    IF current_date > trial_end_date:
+        downgrade to free
+        plan_status = "expired"
+
+Payment Activation:
+- Integrate payment gateway (Razorpay/Stripe)
+- On successful payment:
+    plan_status = "active"
+    subscription_start = today
+    subscription_end = today + 30 days (or 1 year if yearly)
+
+-------------------------------------------------
+
+4. Professional Plan Workflow:
+
+- On "Contact Sales":
+    Save lead in enterprise_leads table
+- Admin manually activates plan after payment
+- On activation:
+    plan_type = "professional"
+    plan_status = "active"
+    subscription_end = custom date
+
+-------------------------------------------------
+
+5. Feature Restriction Middleware:
+
+Create middleware:
+- checkSubscription()
+- checkFeatureAccess(feature_name)
+
+Rules:
+- Free → 1000 contacts, 1 user
+- Starter → max 5 users
+- Professional → unlimited
+
+-------------------------------------------------
+
+6. Subscription Expiry Cron Job:
+
+Run daily:
+- IF current_date > subscription_end:
+    plan_status = "expired"
+    downgrade to free
+    send renewal email
+
+-------------------------------------------------
+
+7. Database Structure:
+
+Users:
+- name
+- email
+- password
+- plan_type
+- plan_status
+- billing_type
+- trial_end_date
+- subscription_start
+- subscription_end
+
+Payments:
+- user_id
+- amount
+- billing_type
+- payment_status
+- transaction_id
+- created_at
+
+Enterprise_Leads:
+- name
+- email
+- company
+- team_size
+- status
+
+-------------------------------------------------
+
+Generate clean backend logic, API endpoints, middleware, and structured folder architecture.
+Focus only on workflow and subscription logic.
+Do not generate UI code.

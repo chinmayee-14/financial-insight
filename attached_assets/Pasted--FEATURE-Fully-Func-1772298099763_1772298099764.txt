@@ -1,0 +1,248 @@
+═══════════════════════════════════════════════════════════════════════════════
+FEATURE: Fully Functional Pricing & Subscription Module
+═══════════════════════════════════════════════════════════════════════════════
+
+PROJECT OVERVIEW:
+Build a complete pricing and subscription management system with payment 
+processing, plan management, invoice generation, trial handling, and 
+user quota management.
+
+───────────────────────────────────────────────────────────────────────────────
+CORE FUNCTIONALITY:
+───────────────────────────────────────────────────────────────────────────────
+- Plan selection and subscription management
+- Payment gateway integration (Razorpay/Stripe)
+- Invoice generation and history
+- Trial period management
+- Usage tracking and quota enforcement
+- Plan upgrades/downgrades
+- Payment history
+- Coupon/discount codes
+- Webhook handling for payment status
+
+───────────────────────────────────────────────────────────────────────────────
+UI SECTIONS REQUIRED:
+───────────────────────────────────────────────────────────────────────────────
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PRICING PAGE HEADER                                                        │
+│  - Title: "Simple, Transparent Pricing"                                   │
+│  - Subtitle: "Choose the perfect plan for your business"                 │
+│  - Billing toggle: Monthly / Yearly (20% discount)                       │
+│  - Current plan badge (if logged in)                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PLAN CARDS                                                                 │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐          │
+│  │    FREE     │ │  STARTER    │ │ PROFESSIONAL│ │  ENTERPRISE│          │
+│  │             │ │  (Popular)  │ │             │ │             │          │
+│  │    ₹0       │ │   ₹3,500    │ │   ₹9,000    │ │  Custom    │          │
+│  │   /month    │ │   /month    │ │   /month    │ │   Contact  │          │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘          │
+│                                                                         │
+│  - Feature comparison list per plan                                     │
+│  - Current plan indicator                                                │
+│  - "Current Plan" / "Upgrade" / "Downgrade" button                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  BILLING TOGGLE                                                             │
+│  ○ Monthly        ● Yearly (Save 20%)                                    │
+│  - Price update animation on toggle                                      │
+│  - Savings badge: "Save ₹X/year"                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PLAN DETAILS EXPANDABLE                                                   │
+│  Click plan → Show full feature list                                     │
+│  - Contact limits                                                         │
+│  - User seats                                                              │
+│  - Features included                                                      │
+│  - Add-ons available                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  COUPON CODE INPUT                                                         │
+│  - Have a coupon? [Enter code]                                            │
+│  - Apply button                                                           │
+│  - Discount preview                                                       │
+│  - Invalid code error message                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+CHECKOUT FLOW:
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  CHECKOUT PAGE                                                              │
+│  - Selected plan summary                                                  │
+│  - Billing cycle (Monthly/Yearly)                                        │
+│  - Price breakdown:                                                       │
+│    Subtotal: ₹X                                                           │
+│    Discount: -₹X                                                          │
+│    Tax (18% GST): +₹X                                                     │
+│    ─────────────────                                                      │
+│    Total: ₹X                                                              │
+│  - Coupon code (if not applied)                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PAYMENT METHOD SELECTION                                                  │
+│  ○ Credit/Debit Card                                                       │
+│  ○ UPI                                                                    │
+│  ○ Net Banking                                                             │
+│  ○ Wallets (Paytm, PhonePe, etc.)                                        │
+│                                                                         │
+│  Card Details:                                                            │
+│  - Card number (with validation)                                         │
+│  - Expiry (MM/YY)                                                         │
+│  - CVV                                                                   │
+│  - Cardholder name                                                        │
+│  - Save card for future checkbox                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  BILLING INFORMATION                                                        │
+│  - Company Name: [_______________]                                       │
+│  - Email: [_______________]                                              │
+│  - Phone: [_______________]                                               │
+│  - Address: [_______________]                                             │
+│  - GST Number: [_______________] (Optional)                               │
+│  - PAN Number: [_______________] (For Enterprise)                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ORDER SUMMARY                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐  │
+│  │ Plan: Professional - Yearly                                        │  │
+│  │ Duration: 12 months                                                │  │
+│  │ Price: ₹108,000                                                    │  │
+│  │ Discount (20%): -₹21,600                                          │  │
+│  │ Coupon (SAVE10): -₹8,640                                          │  │
+│  │ Subtotal: ₹77,760                                                  │  │
+│  │ GST (18%): ₹13,996.80                                              │  │
+│  │ ────────────────────────────────────────                          │  │
+│  │ TOTAL TO PAY: ₹91,756.80                                         │  │
+│  └─────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SECURE PAYMENT BUTTON                                                     │
+│  [Pay ₹91,756.80 Securely]                                                │
+│  - Loading state with spinner                                             │
+│  - Processing animation                                                   │
+│  - Cancel link                                                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PAYMENT SUCCESS PAGE                                                      │
+│  ✅ Payment Successful!                                                   │
+│  - Order ID: ORD-2024-XXXXX                                               │
+│  - Transaction ID: TXN-XXXXX                                             │
+│  - Amount Paid: ₹91,756.80                                               │
+│  - Plan: Professional (Yearly)                                          │
+│  - Next Billing Date: 15 Jan 2026                                       │
+│                                                                         │
+│  [Download Invoice] [Go to Dashboard] [Set up Account]                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PAYMENT FAILED PAGE                                                       │
+│  ❌ Payment Failed                                                         │
+│  - Reason: "Card declined" / "Insufficient funds" / "Timeout"           │
+│  - Please try again or use different payment method                       │
+│  [Try Again] [Use Different Method] [Contact Support]                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+USER DASHBOARD (Post-Login):
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SUBSCRIPTION OVERVIEW                                                      │
+│  - Current Plan: Professional                                            │
+│  - Status: Active                                                         │
+│  - Billing Cycle: Yearly                                                  │
+│  - Next Payment: ₹91,756.80 on 15 Jan 2026                              │
+│  - Usage: 2,450/5,000 contacts (49%)                                     │
+│  - Users: 4/5 seats used (80%)                                           │
+│  [Upgrade Plan] [Manage Billing]                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  CURRENT PLAN DETAILS                                                      │
+│  - Plan: Professional                                                    │
+│  - Features:                                                             │
+│    ✅ Unlimited contacts                                                  │
+│    ✅ Unlimited users                                                    │
+│    ✅ Advanced reporting                                                 │
+│    ✅ Custom objects                                                     │
+│    ✅ Predictive analytics                                               │
+│    ✅ 24/7 phone support                                                 │
+│  - Add-ons: [View]                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  USAGE DASHBOARD                                                            │
+│  ┌─────────────────────────────────────────────────────────────────────┐  │
+│  │ Contacts: ████████████░░░░░░░░░  2,450/5,000    [Upgrade]       │  │
+│  │ Users:    ████████████░░░░░░░░░░░  4/5              [Invite]     │  │
+│  │ Storage:  ██████░░░░░░░░░░░░░░░░░  3GB/10GB          [Upgrade]   │  │
+│  │ API Calls: ██████████████████░░░  45,000/50,000    [Upgrade]     │  │
+│  └─────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PAYMENT HISTORY                                                            │
+│  ┌─────────────────────────────────────────────────────────────────────┐  │
+│  │ Date       │ Description        │ Amount    │ Status │ Invoice   │  │
+│  ├────────────┼────────────────────┼───────────┼────────┼───────────┤  │
+│  │ 15 Jan 24  │ Professional Yearly│ ₹91,756   │ ✅ Paid│ [Download]│  │
+│  │ 15 Jan 23  │ Professional Yearly│ ₹76,463   │ ✅ Paid│ [Download]│  │
+│  │ 15 Feb 22  │ Starter Monthly    │ ₹3,500    │ ✅ Paid│ [Download]│  │
+│  └─────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  INVOICE DETAIL MODAL                                                       │
+│  - Invoice Number: INV-2024-00156                                         │
+│  - Date: 15 January 2024                                                  │
+│  - Billing Period: 15 Jan 2024 - 14 Jan 2025                             │
+│  - Plan: Professional (Yearly)                                          │
+│  - Subtotal: ₹77,760                                                     │
+│  - Discount: ₹21,600                                                     │
+│  - GST (18%): ₹13,996.80                                                 │
+│  - Total: ₹91,756.80                                                     │
+│  - Payment Method: Visa ending 4242                                     │
+│  - Transaction ID: TXN-XXXXX                                             │
+│  [Download PDF] [Download XML] [Email Invoice]                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PLAN MANAGEMENT                                                           │
+│  - Current Plan: Professional (₹9,000/month)                            │
+│  - Available Plans:                                                       │
+│    • Starter (₹3,500) - [Downgrade]                                     │
+│    • Professional (Current)                                               │
+│    • Enterprise (Custom) - [Upgrade]                                    │
+│  - Change Plan: [Select Plan] → [Confirm]                               │
+│  - Prorated charges shown                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  CANCEL SUBSCRIPTION                                                       │
+│  - Warning: "You're about to cancel..."                                 │
+│  - Reasons: [Too expensive] [Not using enough] [Found alternative]       │
+│  - Feedback (optional)                                                    │
+│  - "Cancel at end of billing period" (Continue until 15 Feb)            │
+│  [Keep Plan] [Cancel Subscription]                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+TRIAL MANAGEMENT:
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  TRIAL STATUS BANNER (For Trial Users)                                    │
+│  🎉 12

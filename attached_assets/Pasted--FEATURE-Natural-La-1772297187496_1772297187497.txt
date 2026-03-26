@@ -1,0 +1,100 @@
+═══════════════════════════════════════════════════════════════════════════════
+FEATURE: Natural Language Query for CSV/Excel Data
+═══════════════════════════════════════════════════════════════════════════════
+
+PROJECT OVERVIEW:
+Build an AI-powered query system where users upload CSV/Excel files and ask 
+questions in plain English. System parses the file, executes queries, and 
+displays results as charts/tables.
+
+───────────────────────────────────────────────────────────────────────────────
+FILE SUPPORT:
+───────────────────────────────────────────────────────────────────────────────
+- CSV files (comma, semicolon, tab delimited)
+- Excel files (.xlsx, .xls)
+- Auto-detect encoding (UTF-8, ISO-8859-1)
+- Handle files up to 50MB / 100,000 rows
+- Multi-sheet Excel support
+
+───────────────────────────────────────────────────────────────────────────────
+CORE FUNCTIONALITY:
+───────────────────────────────────────────────────────────────────────────────
+- File upload with drag-and-drop
+- Auto column detection and data type inference
+- Natural language to query translation
+- Query execution on loaded data
+- Dynamic chart generation
+- Query history per file
+
+───────────────────────────────────────────────────────────────────────────────
+UI SECTIONS REQUIRED:
+───────────────────────────────────────────────────────────────────────────────
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  FILE UPLOAD ZONE                                                            │
+│  - Drag & drop area (dashed border)                                        │
+│  - Click to browse button                                                   │
+│  - Supported formats badges: CSV | XLSX | XLS                              │
+│  - File size limit indicator                                               │
+│  - Upload progress bar                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  FILE INFO CARD (After upload)                                             │
+│  - File name with icon                                                     │
+│  - File size                                                               │
+│  - Rows × Columns count                                                    │
+│  - Detected delimiter (for CSV)                                           │
+│  - Sheet selector (for Excel)                                              │
+│  - "Replace file" button                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  COLUMN PREVIEW PANEL                                                       │
+│  - List of detected columns                                                │
+│  - Data type badges (Text, Number, Date, Currency)                         │
+│  - Sample values (first 3 rows)                                            │
+│  - Toggle include/exclude columns                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  QUERY INPUT                                                                │
+│  - Text input: "Ask anything about your data..."                          │
+│  - Example chips: "Revenue by month", "Top 5 products", "Sales trend"    │
+│  - Submit button                                                           │
+│  - Voice input icon                                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  RESULTS AREA                                                               │
+│  - Auto-selected chart type                                                │
+│  - Data table below                                                  │
+│  chart - Row count                                                               │
+│  - Export: CSV | PDF | PNG                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  QUERY INTERPRETATION                                                       │
+│  - "AI understood: SHOW revenue GROUP BY month ORDER BY date"            │
+│  - Edit query button                                                       │
+│  - Copy query button                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+───────────────────────────────────────────────────────────────────────────────
+NLP QUERY PATTERNS TO SUPPORT:
+───────────────────────────────────────────────────────────────────────────────
+- Aggregation: "sum of revenue", "average deal size", "count of leads"
+- Grouping: "by region", "per month", "for each product"
+- Filtering: "where status is closed", "greater than 10000", "in 2024"
+- Sorting: "top 10", "lowest 5", "best performing"
+- Comparison: "vs last month", "compared to Q1", "vs target"
+- Time: "this month", "last quarter", "YTD", "last 7 days"
+
+───────────────────────────────────────────────────────────────────────────────
+TECHNICAL IMPLEMENTATION:
+───────────────────────────────────────────────────────────────────────────────
+- Use PapaParse for CSV parsing
+- Use SheetJS (xlsx) for Excel files
+- Pandas-like operations in JavaScript
+- Column name fuzzy matching
+- Auto-detect date formats
+- Handle missing values gracefully

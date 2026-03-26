@@ -1,0 +1,109 @@
+Build a proper subscription checkout flow with authentication redirect handling.
+
+Current issue:
+Clicking "Get Started" redirects to login page instead of checkout/payment.
+
+Fix the flow as follows:
+
+When user clicks "Get Started" on a pricing plan:
+
+If user is NOT logged in:
+→ Redirect to /signup
+→ After successful login/signup, redirect automatically to:
+/checkout?plan={selectedPlan}&billing={monthly/yearly}
+
+If user IS logged in:
+→ Redirect directly to:
+/checkout?plan={selectedPlan}&billing={monthly/yearly}
+
+Create a proper /checkout page:
+
+Show selected plan summary
+
+Show billing cycle
+
+Show price breakdown
+
+Show applied coupon (if any)
+
+Show total payable
+
+Show payment button
+
+Integrate Stripe (preferred) OR Razorpay:
+
+Create backend route: POST /api/create-checkout-session
+
+Pass plan, billing cycle, user id
+
+Return Stripe Checkout session URL
+
+Redirect to Stripe hosted checkout
+
+Add success and cancel pages:
+
+/payment-success
+
+/payment-cancel
+
+After successful payment:
+
+Update user subscription in database
+
+Store:
+plan
+billing_cycle
+start_date
+expiry_date
+stripe_subscription_id
+
+Redirect to dashboard
+
+Implement webhook endpoint:
+POST /api/webhooks/stripe
+Handle:
+checkout.session.completed
+invoice.paid
+invoice.payment_failed
+customer.subscription.deleted
+
+Update pricing buttons:
+
+If current plan → show "Current Plan"
+
+If higher plan → show "Upgrade"
+
+If lower plan → show "Downgrade"
+
+Ensure authentication middleware does NOT block checkout route incorrectly.
+It should allow redirect logic after login.
+
+Use clean modular structure:
+
+/routes/billing.js
+
+/services/stripe.js
+
+/models/subscription.js
+
+/pages/checkout.jsx
+
+Add proper loading states and error handling.
+
+Make it production ready.
+
+🔥 ALSO FIX YOUR BUTTON CODE
+
+Make sure your button does NOT do this:
+
+router.push('/login')
+
+Instead do this:
+
+const handleSubscribe = (plan) => {
+  if (!user) {
+    router.push(`/signup?redirect=/checkout?plan=${plan}`)
+  } else {
+    router.push(`/checkout?plan=${plan}`)
+  }
+}

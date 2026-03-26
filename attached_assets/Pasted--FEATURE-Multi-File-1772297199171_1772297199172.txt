@@ -1,0 +1,104 @@
+═══════════════════════════════════════════════════════════════════════════════
+FEATURE: Multi-File Analysis - Compare & Merge CSV/Excel Files
+═══════════════════════════════════════════════════════════════════════════════
+
+PROJECT OVERVIEW:
+Allow users to upload multiple CSV/Excel files, compare them, identify 
+differences, and merge data intelligently. Perfect for comparing monthly 
+reports, regional data, or before/after snapshots.
+
+───────────────────────────────────────────────────────────────────────────────
+FILE SUPPORT:
+───────────────────────────────────────────────────────────────────────────────
+- Upload 2-10 files simultaneously
+- Mix of CSV and Excel formats
+- Files can have different structures
+- Match files by common columns
+
+───────────────────────────────────────────────────────────────────────────────
+CORE FUNCTIONALITY:
+───────────────────────────────────────────────────────────────────────────────
+- Side-by-side file comparison
+- Auto-detect matching columns
+- Highlight differences (added/removed/changed)
+- Merge files with intelligent matching
+- Conflict resolution
+- Unified export
+
+───────────────────────────────────────────────────────────────────────────────
+UI SECTIONS REQUIRED:
+───────────────────────────────────────────────────────────────────────────────
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  MULTI-FILE UPLOAD                                                          │
+│  - Drop zone accepts multiple files                                        │
+│  - File list with remove option                                            │
+│  - Clear all button                                                        │
+│  - Maximum 10 files indicator                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  FILE CARDS ROW                                                             │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐                          │
+│  │ File 1.xlsx │ │ File 2.xlsx │ │ + Add More  │                          │
+│  │ 1,465 rows  │ │ 1,520 rows  │ │             │                          │
+│  │ 16 columns  │ │ 16 columns  │ │             │                          │
+│  └─────────────┘ └─────────────┘ └─────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  COMPARISON MODE SELECTOR                                                   │
+│  ○ Side-by-Side    ○ Differences Only    ○ Merge Files                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  SIDE-BY-SIDE VIEW                                                          │
+│  ┌──────────────────────┬──────────────────────┐                          │
+│  │ File A               │ File B               │                          │
+│  │ Jan 2024 Sales       │ Feb 2024 Sales       │                          │
+│  ├──────────────────────┼──────────────────────┤                          │
+│  │ Table with data      │ Table with data      │                          │
+│  │                      │                      │                          │
+│  │ Sync scroll toggle   │ Highlight changes    │                          │
+│  └──────────────────────┴──────────────────────┘                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  DIFFERENCES PANEL                                                          │
+│  - Summary: 45 added, 12 removed, 23 modified                              │
+│  - Color-coded rows: Green (new), Red (removed), Yellow (changed)         │
+│  - Click row to see exact changes                                         │
+│  - Export differences only                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  MERGE CONFIGURATION                                                        │
+│  - Select key column for matching                                          │
+│  - Choose: Keep A | Keep B | Keep Newest | Manual                         │
+│  - Preview merged result                                                   │
+│  - Merge order selector                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  MERGED RESULT PREVIEW                                                      │
+│  - Combined data table                                                     │
+│  - Source indicator column                                                 │
+│  - Validation warnings                                                     │
+│  - Export merged file                                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+───────────────────────────────────────────────────────────────────────────────
+MERGE STRATEGIES:
+───────────────────────────────────────────────────────────────────────────────
+- Append: Stack files vertically (same structure)
+- Join: Match by common column (VLOOKUP style)
+- Union: Combine unique records
+- Full Sync: Keep all records, update with latest
+
+───────────────────────────────────────────────────────────────────────────────
+TECHNICAL IMPLEMENTATION:
+───────────────────────────────────────────────────────────────────────────────
+- Parse all files into JavaScript arrays
+- Fingerprint each row for comparison
+- Use Map/Set for efficient matching
+- Levenshtein distance for column name matching
+- Stream large files for memory efficiency

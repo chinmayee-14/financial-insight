@@ -1,0 +1,344 @@
+Build an enterprise-grade AI Business Copilot module inside my SalesFiesta system.
+
+Tech Stack:
+Frontend: React + TailwindCSS
+Backend: Python (FastAPI) OR Node.js + Express
+AI Layer: OpenAI API / LLM
+Data: CSV upload + MongoDB
+Visualization: Plotly + Leaflet (or Folium if Python)
+
+Goal:
+Transform simple dashboard analytics into an AI Decision Engine.
+
+══════════════════════════════════════════
+SECTION 1 — AI BUSINESS COPILOT INTERFACE
+══════════════════════════════════════════
+
+Create page:
+/dashboard/ai-copilot
+
+UI Requirements:
+
+1️⃣ Chat-Based Interface (Like ChatGPT)
+
+Full-width clean chat layout
+
+Message bubbles (user + AI)
+
+Typing animation
+
+Suggested prompts shown above input
+
+Conversation history panel
+
+Dark premium UI theme
+
+Auto-scroll
+
+Markdown support in AI responses
+
+Charts rendered inline inside chat
+
+Suggested prompts:
+
+"Why did sales drop last week?"
+
+"Predict next month revenue"
+
+"Which product is underperforming?"
+
+"Suggest pricing optimization"
+
+"Show regional growth trends"
+
+══════════════════════════════════════════
+SECTION 2 — DATA PROCESSING ENGINE
+══════════════════════════════════════════
+
+When user uploads CSV:
+
+Expected columns:
+
+date
+
+product_name
+
+category
+
+state
+
+sales_amount
+
+quantity
+
+cost
+
+Backend should:
+
+1️⃣ Clean dataset
+2️⃣ Convert date column to datetime
+3️⃣ Aggregate metrics:
+
+daily revenue
+
+weekly revenue
+
+monthly revenue
+
+product performance
+
+state performance
+
+profit margin
+
+Store processed dataset in memory for AI queries.
+
+══════════════════════════════════════════
+SECTION 3 — NATURAL LANGUAGE QUERY ENGINE
+══════════════════════════════════════════
+
+Create endpoint:
+
+POST /api/ai/query
+
+Body:
+{
+userQuery,
+datasetId
+}
+
+AI Agent Workflow:
+
+1️⃣ Parse user intent:
+
+Trend analysis
+
+Forecast request
+
+Underperformance detection
+
+Optimization suggestion
+
+Regional analysis
+
+2️⃣ Run relevant analysis logic:
+
+Trend comparison (week-over-week)
+
+Moving average forecasting
+
+ARIMA or Prophet for revenue prediction
+
+Product ranking
+
+Profitability scoring
+
+Price elasticity suggestion
+
+3️⃣ Generate:
+
+Natural language explanation
+
+JSON chart configuration for Plotly
+
+Actionable recommendations
+
+Return:
+{
+explanation: "Text",
+chartData: {},
+recommendations: []
+}
+
+══════════════════════════════════════════
+SECTION 4 — DECISION INTELLIGENCE LOGIC
+══════════════════════════════════════════
+
+For each query:
+
+If user asks:
+"Why did sales drop last week?"
+
+System should:
+
+Compare last 2 weeks
+
+Identify product drop
+
+Identify regional drop
+
+Detect low-performing category
+
+Output reason summary
+
+If:
+"Predict next month revenue"
+
+System should:
+
+Use time series forecasting
+
+Show projected revenue line
+
+Show confidence interval
+
+Provide risk level
+
+If:
+"Which product is underperforming?"
+
+System should:
+
+Rank products by revenue
+
+Identify bottom quartile
+
+Compare to previous period
+
+Provide recovery suggestion
+
+If:
+"Suggest pricing optimization"
+
+System should:
+
+Calculate profit margin
+
+Detect low-margin products
+
+Suggest price adjustment %
+
+Estimate impact on revenue
+
+This transforms it into an AI Decision Engine.
+
+══════════════════════════════════════════
+SECTION 5 — INLINE DYNAMIC CHART GENERATION
+══════════════════════════════════════════
+
+Charts must render inside chat.
+
+Use Plotly.
+
+Supported charts:
+
+Line chart (forecast)
+
+Bar chart (product ranking)
+
+Area chart (growth trends)
+
+Pie chart (category distribution)
+
+Chart should appear below AI explanation.
+
+Use animated transitions.
+
+══════════════════════════════════════════
+SECTION 6 — GEO-INTELLIGENCE LAYER (STATE-LEVEL SCALE)
+══════════════════════════════════════════
+
+Create tab:
+AI Copilot → Geo Intelligence
+
+Features:
+
+1️⃣ Interactive India Map
+
+Use Leaflet or Plotly Choropleth
+
+State-wise sales heatmap
+
+Color scale based on revenue
+
+Tooltip showing:
+
+Total revenue
+
+Growth %
+
+Top product
+
+2️⃣ Demand Density Visualization
+
+Bubble markers sized by sales
+
+Hover shows performance metrics
+
+3️⃣ Regional Growth Trends
+
+Click a state → show:
+
+Revenue trend chart
+
+Category distribution
+
+Profit margin
+
+Growth rate
+
+4️⃣ Smart Regional Insights
+
+AI should auto-generate insights like:
+
+"Maharashtra contributes 32% of total revenue."
+
+"Karnataka shows fastest growth at 18% MoM."
+
+"Delhi has declining demand for Category B."
+
+This makes it state-level impressive.
+
+══════════════════════════════════════════
+SECTION 7 — ADVANCED FEATURES (WOW FACTOR)
+══════════════════════════════════════════
+
+Add:
+
+🧠 Business Health Score (0–100)
+Calculated using:
+
+Revenue growth
+
+Profit margin
+
+Customer spread
+
+Regional diversity
+
+🚨 Smart Alerts
+
+Revenue drop > 15%
+
+Sudden regional spike
+
+Margin < threshold
+
+🎯 What-If Simulation Panel
+Sliders:
+
+Increase price %
+
+Increase marketing %
+
+Reduce cost %
+
+Show projected revenue impact.
+
+══════════════════════════════════════════
+SECTION 8 — PRESENTATION MODE
+══════════════════════════════════════════
+
+Add:
+
+“Presentation Mode” toggle:
+
+Full-screen analytics
+
+Clean UI
+
+Animated transitions
+
+Auto-insight narration
+
+One...

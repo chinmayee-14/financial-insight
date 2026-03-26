@@ -1,0 +1,133 @@
+the following features are NOT working:
+
+🎙 Voice query does not detect speech after speaking.
+
+✏ Edit Query button does nothing.
+
+📋 Copy button does nothing.
+
+📊 Visual View tab does not render real charts.
+
+📤 Export button does nothing.
+
+📄 Data Table only shows plain static data — no AI enhancement.
+
+Fix all functionality and upgrade the AI experience.
+
+✅ PART 1 — Fix Voice Query (Speech Recognition)
+
+Implement browser-based speech-to-text using:
+
+Web Speech API (SpeechRecognition).
+
+Requirements:
+
+When mic icon is clicked:
+
+Start listening
+
+Convert speech to text
+
+Automatically populate input field
+
+Auto-trigger query execution
+
+Show visual listening indicator (glow or animation)
+
+Handle errors (mic blocked, no speech detected)
+
+Must work in Chrome.
+
+Do NOT redesign UI. Only wire functionality.
+
+✅ PART 2 — Fix Edit Query
+
+When user clicks “Edit Query”:
+
+Populate input field with last executed query
+
+Focus input field
+
+Allow user to modify and resubmit
+
+Store last query in JS variable.
+
+✅ PART 3 — Fix Copy Button
+
+When “Copy” is clicked:
+
+Copy interpreted SQL or AI-understood query to clipboard
+
+Show small success toast “Copied successfully”
+
+Use:
+
+navigator.clipboard.writeText()
+
+✅ PART 4 — Fix Visual View (Dynamic Chart Rendering)
+
+Replace placeholder “Dynamic Visualization” section.
+
+Implement:
+
+Auto-detect numeric columns
+
+If query contains:
+
+“by month” → render line chart
+
+“top” → render bar chart
+
+“distribution” → render pie chart
+
+Use Chart.js
+
+Destroy old chart before rendering new one
+
+Make chart responsive
+
+Data must come from backend.
+
+✅ PART 5 — Fix Export Button
+
+Export should:
+
+Download result as CSV
+
+Or allow Excel download
+
+Use Flask endpoint /export
+
+Send current filtered result
+
+Do not export raw dataset — export query result only.
+
+✅ PART 6 — Upgrade Data Table (Replace Normal Table)
+
+Instead of plain table, implement:
+
+🔹 Smart AI Data Grid
+
+Features:
+
+Search filter
+
+Column sorting
+
+Pagination
+
+Column visibility toggle
+
+Auto column type detection
+
+Conditional formatting
+
+Highlight outliers
+
+Highlight top 5 values
+
+Show mini sparkline for numeric trends
+
+If possible, use:
+
+DataTables.js OR custom enhanced JS table.

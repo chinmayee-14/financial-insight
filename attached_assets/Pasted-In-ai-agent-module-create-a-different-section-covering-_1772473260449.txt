@@ -1,0 +1,166 @@
+In ai agent module, create a different section covering full space, for SECTION 1 — GEO-INTELLIGENCE LAYER (STATE-LEVEL SCALE)
+══════════════════════════════════════════
+
+Create tab:
+AI Copilot → Geo Intelligence
+
+Features:
+
+1️⃣ Interactive India Map
+
+Use Leaflet or Plotly Choropleth
+
+State-wise sales heatmap
+
+Color scale based on revenue
+
+Tooltip showing:
+
+Total revenue
+
+Growth %
+
+Top product
+
+2️⃣ Demand Density Visualization
+
+Bubble markers sized by sales
+
+Hover shows performance metrics
+
+3️⃣ Regional Growth Trends
+
+Click a state → show:
+
+Revenue trend chart
+
+Category distribution
+
+Profit margin
+
+Growth rate
+
+4️⃣ Smart Regional Insights
+
+AI should auto-generate insights like:
+
+"Maharashtra contributes 32% of total revenue."
+
+"Karnataka shows fastest growth at 18% MoM."
+
+"Delhi has declining demand for Category B."
+
+This makes it state-level impressive. SECTION 3 — NATURAL LANGUAGE QUERY ENGINE
+══════════════════════════════════════════
+
+Create endpoint:
+
+POST /api/ai/query
+
+Body:
+{
+userQuery,
+datasetId
+}
+
+AI Agent Workflow:
+
+1️⃣ Parse user intent:
+
+Trend analysis
+
+Forecast request
+
+Underperformance detection
+
+Optimization suggestion
+
+Regional analysis
+
+2️⃣ Run relevant analysis logic:
+
+Trend comparison (week-over-week)
+
+Moving average forecasting
+
+ARIMA or Prophet for revenue prediction
+
+Product ranking
+
+Profitability scoring
+
+Price elasticity suggestion
+
+3️⃣ Generate:
+
+Natural language explanation
+
+JSON chart configuration for Plotly
+
+Actionable recommendations
+
+Return:
+{
+explanation: "Text",
+chartData: {},
+recommendations: []
+}. SECTION 4 — DECISION INTELLIGENCE LOGIC
+══════════════════════════════════════════
+
+For each query:
+
+If user asks:
+"Why did sales drop last week?"
+
+System should:
+
+Compare last 2 weeks
+
+Identify product drop
+
+Identify regional drop
+
+Detect low-performing category
+
+Output reason summary
+
+If:
+"Predict next month revenue"
+
+System should:
+
+Use time series forecasting
+
+Show projected revenue line
+
+Show confidence interval
+
+Provide risk level
+
+If:
+"Which product is underperforming?"
+
+System should:
+
+Rank products by revenue
+
+Identify bottom quartile
+
+Compare to previous period
+
+Provide recovery suggestion
+
+If:
+"Suggest pricing optimization"
+
+System should:
+
+Calculate profit margin
+
+Detect low-margin products
+
+Suggest price adjustment %
+
+Estimate impact on revenue
+
+This transforms it into an AI Decision Engine.

@@ -1,0 +1,125 @@
+Create a modern SaaS Pricing Page using React + Tailwind CSS.
+
+Requirements:
+- Use functional React components
+- Clean component structure
+- Fully responsive
+- Modern SaaS look (similar to Stripe / Notion / HubSpot)
+- Use Tailwind for styling only (no CSS files)
+- Use smooth transitions and hover animations
+- Use Lucide or Heroicons for check icons
+- Use Framer Motion for subtle card animation
+
+-------------------------------------------------
+PAGE STRUCTURE:
+
+1. Header Section (Centered)
+   - Title: "Simple, Transparent Pricing"
+   - Subtitle: "Choose the perfect plan for your business. No hidden fees."
+   - Add Monthly / Yearly toggle switch
+   - Toggle should dynamically update pricing
+
+-------------------------------------------------
+2. Pricing Cards Section (3 Cards in Grid)
+
+Use grid:
+- Desktop: 3 columns
+- Tablet: 2 columns
+- Mobile: 1 column
+
+-----------------------------------------
+CARD 1: FREE
+-----------------------------------------
+Plan Name: Free
+Price: ₹0
+Features:
+- Up to 1,000 contacts
+- Basic CRM functionality
+- Email tracking
+- 1 user
+- Mobile app access
+
+Button: "Get Started"
+Style:
+- White background
+- Soft shadow
+- Hover: scale-105 transition
+- Rounded-2xl
+
+-----------------------------------------
+CARD 2: STARTER (MOST POPULAR)
+-----------------------------------------
+Plan Name: Starter
+Badge: "Most Popular"
+Price: ₹3,500/month
+Features:
+- Everything in Free
+- Unlimited contacts
+- Advanced automation
+- Up to 5 users
+- API access
+- Priority email support
+
+Style:
+- Blue border
+- Slightly larger scale than others
+- Elevated shadow
+- Badge at top center
+- Highlighted background
+
+Primary Button: "Start Free Trial"
+Button color: Dark Blue
+
+-----------------------------------------
+CARD 3: PROFESSIONAL
+-----------------------------------------
+Plan Name: Professional
+Price: ₹9,000/month
+Features:
+- Everything in Starter
+- Unlimited users
+- Advanced reporting
+- Custom objects
+- Predictive analytics
+- 24/7 phone support
+
+Button: "Contact Sales"
+
+-----------------------------------------
+
+3. UI Enhancements:
+- Subtle gradient background for page
+- Smooth fade-in animation on load
+- Check icons before each feature
+- Buttons with hover glow effect
+- Card hover lift animation
+- Clean spacing (py-16, px-6)
+- Use max-w-7xl container centered
+
+-----------------------------------------
+
+4. Component Structure:
+
+Create:
+- PricingPage.jsx
+- PricingCard.jsx (Reusable component)
+- ToggleSwitch.jsx
+- plans.js (array of plan data)
+
+-----------------------------------------
+
+5. Workflow Logic:
+
+When user clicks:
+- Free → console.log("Redirect to Signup - Free Plan")
+- Starter → console.log("Start 7-day Trial")
+- Professional → console.log("Open Contact Sales Modal")
+
+-----------------------------------------
+
+6. Code Quality:
+- Use reusable map() for plans
+- Use clean Tailwind utility classes
+- Maintain good spacing
+- Make code production-ready
+- Keep it minimal and elegant

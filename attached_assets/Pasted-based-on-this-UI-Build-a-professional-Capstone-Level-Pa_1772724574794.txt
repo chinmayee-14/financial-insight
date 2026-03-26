@@ -1,0 +1,211 @@
+based on this UI, Build a professional Capstone-Level Payment & Billing Module.
+
+IMPORTANT:
+This is a simulated secure payment system for academic submission.
+Do NOT require real Razorpay API keys.
+Do NOT show any "Backend server required" warnings.
+Everything must work inside a single Express server.
+
+Tech Stack:
+Frontend: React + TailwindCSS
+Backend: Node.js + Express
+Storage: Local JSON files
+PDF Generation: PDFKit
+Use fs module for persistence.
+
+══════════════════════════════
+PRICING PAGE
+══════════════════════════════
+
+Create 2 paid plans:
+
+Starter – ₹3,500/month
+Professional – ₹9,000/month
+
+Show:
+- 18% GST
+- Clean SaaS UI
+- Responsive cards
+- "Most Popular" badge for Starter
+
+Clicking "Pay Now" opens a billing modal.
+
+══════════════════════════════
+BILLING FORM (COLLECT FULL DETAILS)
+══════════════════════════════
+
+Collect:
+
+- Full Name (required)
+- Email Address (required)
+- Phone Number (required)
+- Company Name (required)
+- Billing Address (required)
+- City (required)
+- State (required)
+- Pincode (required)
+- Country (required)
+- GST Number (optional)
+
+Show Order Summary:
+- Base Amount
+- GST (18%)
+- Total Payable
+
+Disable button during processing.
+
+══════════════════════════════
+PAYMENT FLOW
+══════════════════════════════
+
+On "Confirm & Pay":
+
+1. Call backend POST /create-payment
+2. Backend:
+   - Validate all required fields
+   - Calculate GST
+   - Generate:
+       unique payment_id
+       unique order_id
+   - Save record in data/payments.json with status "processing"
+3. Frontend shows:
+   "Processing Secure Payment..."
+   Add 2-second delay for realism.
+
+After delay:
+- Randomly determine success (90% success rate).
+- If success:
+    Update status to "success"
+- If failure:
+    Update status to "failed"
+
+Redirect accordingly.
+
+══════════════════════════════
+SUCCESS PAGE
+══════════════════════════════
+
+Show:
+
+✔ Payment Successful message
+✔ Payment ID
+✔ Order ID
+✔ Receipt ID
+✔ Date & Time
+✔ Full Customer Details
+✔ Plan Name
+✔ Base Amount
+✔ GST
+✔ Total Paid
+✔ Status: PAID
+
+Buttons:
+- Back to Plans
+- Download Receipt (PDF)
+
+══════════════════════════════
+RECEIPT GENERATION
+══════════════════════════════
+
+On successful payment:
+
+Generate PDF using PDFKit including:
+
+Company Name (Your Project Name)
+Invoice Number
+Customer Full Details
+Plan Purchased
+Base Amount
+GST (18%)
+Total Paid
+Payment ID
+Order ID
+Transaction Date
+"System Generated Academic Payment Receipt"
+
+Save file inside:
+data/receipts/
+
+Add route:
+GET /download-receipt/:id
+Return PDF file for download.
+
+══════════════════════════════
+BACKEND STRUCTURE
+══════════════════════════════
+
+Folders:
+
+- server.js
+- routes/payment.js
+- utils/paymentStorage.js
+- utils/receiptGenerator.js
+- data/payments.json
+- data/receipts/
+
+Ensure:
+- payments.json auto-created if missing
+- receipts folder auto-created if missing
+- All routes use try-catch
+- All responses use res.json()
+
+══════════════════════════════
+DATA STRUCTURE
+══════════════════════════════
+
+Each payment record must store:
+
+{
+  payment_id,
+  order_id,
+  receipt_id,
+  full_name,
+  email,
+  phone,
+  company_name,
+  billing_address,
+  city,
+  state,
+  pincode,
+  country,
+  gst_number,
+  plan_name,
+  base_amount,
+  gst_amount,
+  total_amount,
+  payment_status,
+  created_at
+}
+
+══════════════════════════════
+EXTRA CAPSTONE FEATURES
+══════════════════════════════
+
+Add endpoint:
+GET /api/revenue-summary
+
+Calculate from payments.json:
+- Total Revenue
+- Monthly Revenue
+- Most Purchased Plan
+- Total GST Collected
+- Success Rate %
+
+Return JSON.
+
+══════════════════════════════
+UX REQUIREMENTS
+══════════════════════════════
+
+- Clean SaaS theme
+- Processing spinner
+- Failure page
+- Success page
+- Mobile responsive
+- Toast notifications
+- Proper validation errors
+
+Goal:
+Professional, secure-looking, academic-grade payment system
+with full billing details, receipt generation, backend validation,
+data persistence, and analytics-ready structure.

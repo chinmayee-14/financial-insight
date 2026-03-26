@@ -1,0 +1,160 @@
+In Ai Agent module add openAi feature OpenAI Integration Prompt
+
+Implement OpenAI GPT-4o integration in backend.
+
+Requirements:
+
+Create /api/generate-insights
+
+Accept:
+
+revenue data
+
+pipeline data
+
+activity data
+
+Format structured prompt:
+
+System Prompt:
+"You are an enterprise-level sales intelligence AI agent. Analyze structured sales data and provide executive-level insights, risk detection, growth opportunities, and optimization recommendations."
+
+User Prompt:
+
+Provide:
+
+Revenue growth %
+
+Risk alerts
+
+Forecast next month
+
+3 executive recommendations
+
+Confidence score
+
+Return JSON structured output:
+{
+summary: "",
+growth_rate: "",
+forecast: "",
+risks: [],
+recommendations: [],
+confidence_score: ""
+}
+
+Add:
+
+Error handling
+
+Rate limiting
+
+Usage logging
+
+Token tracking
+
+Use environment variables for API key.
+
+That makes it enterprise-grade.
+
+This request involves building a fully functional pricing and checkout system with authentication checks, multiple new routes, and an OpenAI-powered backend integration. This is a large, multi-faceted task that requires deep integration across the entire application and backend development. Switch to Autonomous mode for a comprehensive and robust implementation.
+Build a fully functional Pricing module in React for my SaaS app SalesFiesta.
+
+⚠ Do NOT change the UI design structure. Fix functionality, routing, and logic properly.
+Use React + React Router + Tailwind CSS.
+Use reusable PricingCard component.
+
+✅ Plans
+
+Create 3 plans:
+
+Free – ₹0/month → Button: Get Started
+
+Starter – ₹3,500/month → Button: Start Free Trial
+
+Professional – ₹9,000/month → Button: Contact Sales
+
+✅ Billing Toggle
+
+Monthly / Yearly toggle
+
+Default: Monthly
+
+Yearly = 20% discount
+
+Price updates dynamically (no page reload)
+
+Example:
+
+Starter Monthly: ₹3,500
+
+Starter Yearly: ₹33,600 (3500 × 12 × 0.8)
+
+✅ Button Routing Logic
+
+Add working onClick handlers:
+
+Free → /register?plan=free
+
+Starter → /checkout?plan=starter&billing=monthly
+
+Professional → /contact-sales
+
+If yearly selected → pass billing=yearly.
+
+✅ Authentication Check
+
+Before redirect:
+
+If no localStorage token → redirect to /login
+
+After login → redirect back to selected plan
+
+✅ Routes Required
+
+/ → Pricing
+
+/checkout
+
+/register
+
+/contact-sales
+
+/login
+
+✅ Checkout Page
+
+Use useLocation
+
+Read query params
+
+Display:
+
+Selected Plan
+
+Billing Cycle
+
+Final Price
+
+Add "Proceed to Payment" button
+
+✅ Extra Requirements
+
+Add loading state on button click
+
+Disable button while loading
+
+Add basic error handling
+
+No console errors
+
+Clean, modular structure
+
+🎯 Expected Result
+
+✔ Buttons clickable
+✔ Navigation works
+✔ Billing toggle updates price live
+✔ Plan data passed correctly
+✔ Clean professional Tailwind UI
+

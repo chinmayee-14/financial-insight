@@ -1,0 +1,324 @@
+Build a production-grade billing and payment system using Razorpay without requiring user login or account creation.
+
+Tech Stack:
+Frontend: React + TailwindCSS
+Backend: Node.js + Express
+Database: MongoDB
+Payments: Razorpay Orders API
+PDF: PDFKit
+GST: 18% India compliant
+
+══════════════════════════════════════════
+SECTION 1 — PLAN SELECTION PAGE
+══════════════════════════════════════════
+
+Create page:
+/pricing
+
+UI Requirements:
+
+3 pricing cards (Starter / Growth / Pro)
+
+Monthly / Yearly toggle
+
+Highlight most popular plan
+
+Show:
+
+Price
+
+GST note: “+18% GST applicable”
+
+Features list
+
+Pay Now button
+
+When user clicks "Pay Now":
+
+Open checkout modal
+
+Ask only:
+
+Name
+
+Phone number
+
+Optional GST Number
+
+Do NOT ask for login or password.
+
+══════════════════════════════════════════
+SECTION 2 — RAZORPAY ORDER CREATION
+══════════════════════════════════════════
+
+Create backend route:
+
+POST /api/create-order
+
+Body:
+{
+planName,
+billingCycle,
+name,
+phone,
+gstNumber
+}
+
+Logic:
+
+Calculate plan price
+
+Calculate GST (18%)
+
+Total = price + GST
+
+Create Razorpay Order
+
+Save temporary billing record in DB
+
+Return:
+
+order_id
+
+amount
+
+key_id
+
+══════════════════════════════════════════
+SECTION 3 — RAZORPAY CHECKOUT (FRONTEND)
+══════════════════════════════════════════
+
+Use Razorpay Checkout script.
+
+After successful payment:
+
+Send:
+
+razorpay_payment_id
+
+razorpay_order_id
+
+razorpay_signature
+to backend verification route.
+
+══════════════════════════════════════════
+SECTION 4 — PAYMENT VERIFICATION (MANDATORY)
+══════════════════════════════════════════
+
+POST /api/verify-payment
+
+Backend must:
+
+Use crypto HMAC SHA256
+
+Generate signature using:
+order_id + "|" + payment_id
+
+Compare with razorpay_signature
+
+Reject if mismatch
+
+If verified:
+
+Mark payment success
+
+Generate GST invoice
+
+Save invoice record in DB
+
+Return success response
+
+Never trust frontend success callback.
+
+══════════════════════════════════════════
+SECTION 5 — GST INVOICE PDF GENERATION
+══════════════════════════════════════════
+
+Create route:
+
+GET /api/invoice/:invoiceId/download
+
+Generate invoice using PDFKit.
+
+Invoice should include:
+
+Header:
+
+Company Name
+
+Logo
+
+GSTIN
+
+Address
+
+Customer Details:
+
+Name
+
+Phone
+
+GST Number (if provided)
+
+Invoice Info:
+
+Unique Invoice Number
+
+Date
+
+Razorpay Payment ID
+
+Plan Name
+
+Billing Cycle
+
+Pricing Breakdown:
+Plan Price: ₹X
+GST (18%): ₹X
+Total Paid: ₹X
+
+Footer:
+
+Support Email
+
+“This is a system generated invoice”
+
+Digital signature note
+
+Store in DB:
+
+Invoice:
+{
+invoice_number,
+customer_name,
+phone,
+gst_number,
+plan_name,
+billing_cycle,
+subtotal,
+gst_amount,
+total,
+razorpay_payment_id,
+status,
+created_at
+}
+
+══════════════════════════════════════════
+SECTION 6 — SUCCESS PAGE
+══════════════════════════════════════════
+
+After payment success:
+
+Redirect to:
+/payment-success
+
+Show:
+
+Success animation
+
+Payment ID
+
+Invoice number
+
+Download Invoice button
+
+Back to Home button
+
+If payment fails:
+Redirect to:
+/payment-failed
+
+Show retry payment button.
+
+══════════════════════════════════════════
+SECTION 7 — SECURITY REQUIREMENTS
+══════════════════════════════════════════
+
+Store Razorpay secret in ENV only
+
+Never expose secret to frontend
+
+Verify payment signature
+
+Use HTTPS
+
+Validate request inputs
+
+Prevent duplicate invoice generation
+
+Add rate limiting to payment routes
+
+══════════════════════════════════════════
+SECTION 8 — DATABASE STRUCTURE
+══════════════════════════════════════════
+
+BillingRecord:
+
+name
+
+phone
+
+gstNumber
+
+planName
+
+billingCycle
+
+subtotal
+
+gst
+
+total
+
+razorpay_order_id
+
+razorpay_payment_id
+
+payment_status
+
+created_at
+
+Invoice:
+
+invoice_number
+
+billing_record_id
+
+pdf_generated
+
+created_at
+
+══════════════════════════════════════════
+SECTION 9 — UX REQUIREMENTS
+══════════════════════════════════════════
+
+Show GST breakdown before payment
+
+Show loading spinner during order creation
+
+Disable Pay button while processing
+
+Show toast notifications
+
+Clean SaaS design (rounded-xl cards)
+
+Mobile responsive
+
+══════════════════════════════════════════
+FINAL RESULT
+══════════════════════════════════════════
+
+User flow:
+
+Pricing Page
+→ Select Plan
+→ Enter Name + Phone
+→ Pay via Razorpay
+→ Payment Verified
+→ GST Invoice Generated
+→ Success Page
+→ Download Invoice
+
+No login.
+No account creation.
+Direct billing only

@@ -1,0 +1,22 @@
+"Build a fully functional pricing purchase system for my website. My pricing page has three plans:
+
+Free: ₹0/month, up to 1,000 contacts, Basic CRM, Email tracking, 1 user, Mobile app access
+Starter: ₹3,500/month, Unlimited contacts, Advanced automation, Up to 5 users, API access, Priority email support
+Professional: ₹9,000/month, Unlimited users, Advanced reporting, Custom objects, Predictive analytics, 24/7 phone support
+Do the following:
+
+Pricing Toggle: Make the Monthly/Yearly toggle work. Show monthly prices by default. When Yearly is selected, apply 20% discount (Starter: ₹33,600/year, Professional: ₹86,400/year). Display 'Save 20%' badge only on yearly. Update '/month' or '/year' labels dynamically.
+
+Purchase Buttons: Make 'Start Free Trial' (Free), 'Get Started' (Starter/Professional), and 'Contact Sales' (Professional) buttons functional. Free plan redirects to signup. Paid plans open a checkout modal with plan name and price.
+
+Checkout Modal: Create a modal with a form asking for Name, Email, Phone, Company Name (optional). Add validation - email must be valid, phone must be 10 digits, required fields can't be empty. Show error messages below invalid fields.
+
+Payment Integration: Integrate Razorpay payment gateway. Create a backend API endpoint that creates a Razorpay order and returns order ID. On frontend, open Razorpay checkout when user clicks 'Proceed to Payment'. Handle success and failure with appropriate messages.
+
+Free Trial: Implement 14-day free trial for Starter and Professional. When user signs up, set trial end date (current date + 14 days). Show a banner on dashboard: 'Your free trial ends in X days'. When trial expires, downgrade to Free plan and show 'Trial Expired' popup.
+
+Subscription Dashboard: Create a 'My Subscription' page showing current plan, billing cycle, next billing date, and 'Upgrade Plan' and 'Cancel Subscription' buttons. Store subscription data in localStorage.
+
+Invoice Generation: Add an 'Invoice' button that generates a downloadable PDF invoice using jsPDF. Include company name, customer details, plan name, amount paid, payment date, and unique invoice number.
+
+Use HTML, CSS, and JavaScript. Make the UI clean and match my existing website design. Use Razorpay test mode API keys for now."

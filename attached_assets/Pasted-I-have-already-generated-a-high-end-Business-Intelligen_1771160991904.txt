@@ -1,0 +1,180 @@
+I have already generated a high-end Business Intelligence dashboard UI, but the following features are NOT working:
+
+Import CSV button does nothing
+
+Generate PDF Report button does nothing
+
+“Actual / Forecast” chart toggle not selecting
+
+Optimize Strategies button not working
+
+Role-based access (Current Role: Admin) not affecting UI visibility
+
+The UI design is correct, but functionality is not wired to backend or JavaScript properly.
+
+🎯 TASK
+
+Fix all functionality and properly connect:
+
+Buttons → Flask routes
+
+Charts → JavaScript logic
+
+Role → Flask session
+
+Optimize → Backend endpoint
+
+PDF → Working download
+
+CSV → Working upload page
+
+Ensure the application is fully interactive and production-ready.
+
+✅ FIX 1: Import CSV Button
+
+Make the "Import CSV" button redirect to /upload.
+
+Create a working /upload route in Flask.
+
+Ensure:
+
+File upload works
+
+File is saved in /uploads
+
+Required columns are validated
+
+Success or error messages displayed
+
+Redirect back to dashboard after upload
+
+✅ FIX 2: Generate PDF Report Button
+
+Create Flask route:
+
+/generate-pdf
+
+
+Use reportlab.platypus to generate a proper PDF file.
+
+Return it using:
+
+send_file(..., as_attachment=True)
+
+
+Ensure the button properly calls this route.
+
+✅ FIX 3: Chart Toggle (Actual / Forecast)
+
+Implement Chart.js dataset toggle logic:
+
+Create two datasets:
+
+Actual (visible by default)
+
+Forecast (hidden by default)
+
+Add JS function:
+
+toggleDataset(index)
+
+
+Connect buttons:
+
+onclick="toggleDataset(0)"
+onclick="toggleDataset(1)"
+
+
+Ensure revenueChart.update() is called.
+
+Fix any console errors.
+
+✅ FIX 4: Optimize Strategies Button
+
+Create Flask POST route:
+
+/optimize
+
+
+Return JSON response.
+
+Use fetch() in JS to call endpoint.
+
+Show success message dynamically inside the AI Insights panel (not alert popup).
+
+✅ FIX 5: Role-Based Access
+
+Use Flask session:
+
+On login:
+
+session['role'] = selected_role
+
+
+In dashboard route:
+
+role = session.get('role')
+
+
+Pass role to template.
+
+In HTML:
+
+{% if role == 'Admin' %}
+Show Upload & PDF buttons
+{% endif %}
+
+
+Hide restricted sections for Sales Manager and Analyst.
+
+✅ FIX 6: Ensure JS Loads Properly
+
+All static files must be loaded using:
+
+{{ url_for('static', filename='js/charts.js') }}
+
+
+NOT direct paths.
+
+Fix all console errors.
+
+✅ FIX 7: Add Error Handling
+
+Show error message if CSV columns missing
+
+Show spinner while processing
+
+Show success message when upload completes
+
+Show success badge when optimize triggered
+
+📁 Ensure Final File Structure
+
+/app.py
+/templates/
+ dashboard.html
+ upload.html
+ login.html
+/static/
+ css/style.css
+ js/charts.js
+/uploads/
+requirements.txt
+
+💎 FINAL EXPECTATION
+
+After fixing:
+
+✔ Import CSV redirects and works
+✔ PDF downloads properly
+✔ Chart toggle switches datasets
+✔ Optimize button triggers backend
+✔ Admin role shows all features
+✔ Other roles have restricted access
+✔ No console errors
+✔ No broken routes
+✔ Fully interactive dashboard
+
+Do NOT redesign UI.
+Only fix functionality and connect logic properly.
+Keep design unchanged.

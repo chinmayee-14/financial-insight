@@ -1,0 +1,11 @@
+--- client/src/index.css
++++ client/src/index.css
+@@ -107,3 +107,8 @@
+     background: transparent;
+   }
++  
++  @media print {
++    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
++    .print\:hidden { display: none !important; }
++  }
+ }
