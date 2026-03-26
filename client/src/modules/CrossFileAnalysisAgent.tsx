@@ -12,7 +12,19 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Progress } from "@/components/ui/progress";
 
 export function CrossFileAnalysisAgent() {
-  const [files, setFiles] = useState<any[]>([]);
+  const [files, setFiles] = useState<any[]>([
+    { id: '1', name: 'package.json', size: '3.9 KB', rows: 19, cols: 2 },
+    { id: '2', name: 'pnpm-lock.yaml', size: '400 KB', rows: 6128, cols: 2 },
+    { id: '3', name: 'pnpm-workspace.yaml', size: '2.5 KB', rows: 160, cols: 2 },
+    { id: '4', name: '.gitattributes', size: '0.1 KB', rows: 2, cols: 2 },
+    { id: '5', name: '.gitignore', size: '0.5 KB', rows: 50, cols: 2 },
+    { id: '6', name: '.npmrc', size: '0.1 KB', rows: 3, cols: 2 },
+    { id: '7', name: '.replit', size: '0.5 KB', rows: 27, cols: 2 },
+    { id: '8', name: '.replitignore', size: '0.1 KB', rows: 6, cols: 2 },
+    { id: '9', name: 'replit.md', size: '4.5 KB', rows: 118, cols: 2 },
+    { id: '10', name: 'tsconfig.base.json', size: '0.6 KB', rows: 26, cols: 2 },
+    { id: '11', name: 'tsconfig.json', size: '0.4 KB', rows: 20, cols: 2 },
+  ]);
   const [uploading, setUploading] = useState(false);
   const [mode, setMode] = useState("compare");
   const fileInputRef = useRef<HTMLInputElement>(null);

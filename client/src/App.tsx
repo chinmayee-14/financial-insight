@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppLayout } from "@/components/layout/AppLayout";
 import NotFound from "@/pages/not-found";
 import SalesManagement from "@/pages/SalesManagement";
-import Analysis from "@/pages/Analysis";
+import Analysis from "@/modules/Analysis";
 import Reporting from "@/pages/Reporting";
 import Notifications from "@/pages/Notifications";
 import Integrations from "@/pages/Integrations";
