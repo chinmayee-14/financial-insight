@@ -171,6 +171,11 @@ router.post("/upload", upload.single("file"), (req, res) => {
 
 router.post("/insights", async (req, res) => {
   try {
+    if (!openai) {
+      res.status(503).json({ error: "AI insights not available: OpenAI integration not configured" });
+      return;
+    }
+
     const { datasetName, metrics, columns, rows, sampleData } = req.body;
 
     const numericCols = columns.filter((c: CsvColumn) => c.type === "numeric").map((c: CsvColumn) => c.name);
