@@ -1,7 +1,8 @@
 import { NLQAgent } from "./NLQAgent";
 import { AIContinuousMonitoring } from "./AIContinuousMonitoring";
+import { TrendAnalysisAgent } from "./TrendAnalysisAgent";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MessageSquare, Activity, ArrowRight, BrainCircuit, Zap } from "lucide-react";
+import { MessageSquare, Activity, ArrowRight, BrainCircuit, Zap, LineChart } from "lucide-react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 
@@ -47,6 +48,13 @@ export function AIAgents() {
               <Zap className="w-4 h-4 mr-2 text-blue-600" />
               AI Decision Copilot
             </TabsTrigger>
+            <TabsTrigger 
+              value="trend" 
+              className="data-[state=active]:border-indigo-600 data-[state=active]:text-indigo-600 border-b-2 border-transparent rounded-none px-6 py-4 text-sm font-semibold transition-all hover:text-slate-900"
+            >
+              <LineChart className="w-4 h-4 mr-2" />
+              Trend Analysis
+            </TabsTrigger>
           </TabsList>
 
           <div className="bg-slate-50/50 rounded-[32px] border border-slate-100 min-h-[500px] shadow-sm overflow-hidden">
@@ -55,6 +63,9 @@ export function AIAgents() {
             </TabsContent>
             <TabsContent value="monitoring" className="mt-0 focus-visible:outline-none">
               <AIContinuousMonitoring />
+            </TabsContent>
+            <TabsContent value="trend" className="mt-0 focus-visible:outline-none">
+              <TrendAnalysisAgent />
             </TabsContent>
             <TabsContent value="copilot" className="mt-0 focus-visible:outline-none h-[800px]">
               <div className="w-full h-full p-0">
